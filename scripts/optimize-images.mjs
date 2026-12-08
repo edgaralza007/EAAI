@@ -25,6 +25,8 @@ const jobs = [
   { in: 'team/edgar.png', out: 'team/edgar.webp', width: 800, square: true },
   { in: 'team/Clarem.jpg', out: 'team/clarem.webp', width: 800, square: true },
   { in: 'logos/blossom.jpeg', out: 'logos/blossom.webp', width: 1200 },
+  // Portrait master; crop a 16:10 band that keeps the couple's faces in frame.
+  { in: 'logos/thealzas.webp', out: 'logos/thealzas.webp', width: 1200, crop: { aspect: 16 / 10, top: 0.36 } },
 ]
 
 let before = 0
@@ -39,6 +41,13 @@ for (const job of jobs) {
   before += srcStat.size
 
   const pipeline = sharp(inPath).rotate() // honor EXIF orientation
+
+  if (job.crop) {
+    const { width: w, height: h } = await sharp(inPath).metadata()
+    const cropH = Math.round(w / job.crop.aspect)
+    const top = Math.min(Math.round(h * job.crop.top), h - cropH)
+    pipeline.extract({ left: 0, top, width: w, height: cropH })
+  }
 
   if (job.square) {
     pipeline.resize(job.width, job.width, { fit: 'cover', position: 'attention' })

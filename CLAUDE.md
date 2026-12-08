@@ -113,7 +113,7 @@ Header/footer chrome repeats nav labels, the company name, emails and the office
 
 - Landing copy: `src/EAACapitalLanding.jsx` (arrays at top of file)
 - About bios: `src/About.jsx`
-- Case studies: `src/caseStudies.js` — each needs `slug`, `title`, `client`, `category`, `excerpt`, `image`, `date`, `readTime`, `tags`, `challenge`, `solution`, `results`, optional `testimonial`, `technologies`. Entry 2 (`enterprise-customer-service-transformation`) is currently commented out; uncommenting it is all that is needed to publish it.
+- Case studies: `src/caseStudies.js` — each needs `slug`, `title`, `client`, `category`, `excerpt`, `image`, `date`, `readTime`, `tags`, `challenge`, `solution`, `results`, optional `testimonial`, `technologies`, `website` (`{ url, label }`, rendered as a "Visit …" link on the detail page). Entry 2 (`enterprise-customer-service-transformation`) is currently commented out; uncommenting it is all that is needed to publish it.
 
 ## External integrations
 

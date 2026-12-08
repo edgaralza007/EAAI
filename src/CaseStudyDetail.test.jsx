@@ -20,6 +20,14 @@ const renderAt = (path) =>
   );
 
 describe('CaseStudyDetail', () => {
+  it('links to the live site when a case study has one', () => {
+    const withSite = caseStudies.find((cs) => cs.website);
+    renderAt(`/portfolio/${withSite.slug}`);
+    const link = screen.getByRole('link', { name: `Visit ${withSite.website.label}` });
+    expect(link).toHaveAttribute('href', withSite.website.url);
+    expect(link).toHaveAttribute('target', '_blank');
+  });
+
   it('renders the case study matching the slug', () => {
     renderAt(`/portfolio/${study.slug}`);
     expect(screen.getByText(study.title)).toBeInTheDocument();

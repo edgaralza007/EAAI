@@ -29,7 +29,7 @@ export default function CaseStudyDetail() {
     return <Navigate to="/portfolio" replace />;
   }
 
-  const longDate = new Date(caseStudy.date).toLocaleDateString("en-US", {
+  const longDate = new Date(`${caseStudy.date}-01T00:00:00`).toLocaleDateString("en-US", {
     month: "long",
     year: "numeric",
   });
@@ -62,6 +62,14 @@ export default function CaseStudyDetail() {
               <span aria-hidden="true" className="h-px w-4 bg-rule" />
               <span>{caseStudy.readTime}</span>
             </div>
+
+            {caseStudy.website && (
+              <div className="mt-6">
+                <Button to={caseStudy.website.url} variant="link" arrow>
+                  Visit {caseStudy.website.label}
+                </Button>
+              </div>
+            )}
           </Reveal>
         </Container>
       </Section>

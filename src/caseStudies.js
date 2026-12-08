@@ -24,6 +24,31 @@ export const caseStudies = [
     },
     technologies: ["Amazon Connect", "AI Agents", "Workflow Automation"]
   },
+  {
+    id: 3,
+    slug: "the-alzas-wedding-platform",
+    title: "A Wedding Website That Runs Like an Operations Platform",
+    client: "The Alzas (EAA Cap internal project)",
+    website: { url: "https://www.thealzas.com/", label: "TheAlzas.com" },
+    category: "Web & Data Systems",
+    excerpt: "When EAA Cap founders Edgar and Clarem planned their destination wedding in Cartagena, we built TheAlzas.com: a bilingual guest experience with a custom RSVP workflow that syncs live into a private guest management dashboard.",
+    image: "/logos/thealzas.webp",
+    date: "2026-12",
+    readTime: "4 min read",
+    tags: ["Web Design", "Data Sync", "Bilingual"],
+    challenge: "Edgar and Clarem, the owners of EAA Cap, were married in Cartagena, Colombia on November 28, 2026, with guests traveling from more than 10 countries, two languages and a full weekend of events. A standard wedding website and RSVP form would have left responses in one place, the master guest list in another, and hours of manual reconciliation between them. Every headcount for catering, transport and the beach club depended on those lists agreeing. The hardest constraint was privacy: guests needed to RSVP from a public page, and their answers had to reach the guest records automatically without that private data ever being exposed publicly.",
+    solution: "We treated our founders' wedding like any client engagement. Off-the-shelf wedding sites couldn't handle a bilingual, multi-event weekend with private guest data, so we custom built TheAlzas.com around the couple's unique needs, with a custom visual identity, typography, animations and a countdown, fully responsive across desktop and mobile. The entire site is available in English and Spanish, and dedicated pages cover the schedule, travel, event logistics, RSVP and beach club activities, with navigation and calls to action guiding guests through each step. Behind it, we built a custom RSVP workflow that captures attendance for each event of the weekend, along with the preferences and details needed for planning, in either language. Every submission syncs automatically into a live guest database that feeds a restricted administrative dashboard for the couple and their planning team: a single, real-time view of every guest, their RSVP status and their event attendance, with configurable fields and columns. The public form can write to the guest records; only authorized users can read them.",
+    results: [
+      "One connected system for branding, bilingual communication, RSVPs, guest data and logistics",
+      "RSVPs flow into the master guest list automatically, with no manual data entry",
+      "A single source of truth for guest counts, catering, vendors and event planning",
+      "Real-time visibility into attendance for every event across the wedding weekend",
+      "Private guest information kept separate from the public site, with access limited to the couple and their wedding team",
+      "A seamless experience for guests in English or Spanish, on any device"
+    ],
+    testimonial: null,
+    technologies: ["Custom Web Design", "Bilingual Localization (EN/ES)", "Custom RSVP Workflow", "Live Data Sync", "Admin Dashboard", "Access Controls"]
+  },
   /*
   {
     id: 2,
