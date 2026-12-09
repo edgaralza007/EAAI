@@ -98,6 +98,27 @@ export default function CaseStudyDetail() {
             <p className="text-lg leading-[1.65] text-ink-muted">{caseStudy.solution}</p>
           </Block>
 
+          {caseStudy.aiAgents && (
+            <Block label={caseStudy.aiAgents.heading}>
+              <div className="space-y-5 text-lg leading-[1.65] text-ink-muted">
+                {caseStudy.aiAgents.intro.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+                <ul>
+                  {caseStudy.aiAgents.areas.map((area) => (
+                    <li key={area.name} className="border-b border-rule py-4 first:border-t">
+                      <strong className="font-semibold text-ink">{area.name}:</strong>{" "}
+                      {area.detail}
+                    </li>
+                  ))}
+                </ul>
+                {caseStudy.aiAgents.outro.map((p) => (
+                  <p key={p}>{p}</p>
+                ))}
+              </div>
+            </Block>
+          )}
+
           <Block label="The Results">
             <ul>
               {caseStudy.results.map((r) => (
