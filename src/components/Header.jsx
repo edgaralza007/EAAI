@@ -45,12 +45,12 @@ export default function Header() {
           <span className="font-serif text-lg leading-flat text-ink">EAA Cap</span>
         </NavLink>
 
-        <nav className="hidden items-center gap-9 md:flex">
+        <nav className="hidden items-center gap-6 md:flex lg:gap-9">
           {links.map((l) => (
             <NavLink
               key={l.label}
               to={l.to}
-              className="text-2xs uppercase tracking-label text-ink-muted transition-colors hover:text-ink"
+              className="text-ui uppercase tracking-label text-ink/80 transition-colors hover:text-ink"
             >
               {l.label}
             </NavLink>
@@ -87,7 +87,7 @@ export default function Header() {
                 key={l.label}
                 to={l.to}
                 onNavigate={close}
-                className="block border-b border-rule py-4 text-2xs uppercase tracking-label text-ink"
+                className="block border-b border-rule py-4 text-ui uppercase tracking-label text-ink"
               >
                 {l.label}
               </NavLink>

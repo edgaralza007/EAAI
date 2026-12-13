@@ -72,7 +72,7 @@ describe('CaseStudyDetail', () => {
   it('redirects an unknown slug to the portfolio index', () => {
     renderAt('/portfolio/no-such-case-study');
     // The portfolio index rendered instead of the detail page.
-    expect(screen.getByText('Case Studies & Success Stories')).toBeInTheDocument();
+    expect(screen.getByText('Case Studies')).toBeInTheDocument();
     expect(screen.queryByText('The Challenge')).not.toBeInTheDocument();
   });
 });

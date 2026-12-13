@@ -1,4 +1,5 @@
 import React from "react";
+import { motion, useReducedMotion } from "framer-motion";
 import PageLayout from "./components/PageLayout";
 import Section from "./components/Section";
 import Container from "./components/Container";
@@ -8,6 +9,7 @@ import SectionHeader from "./components/SectionHeader";
 import Button from "./components/Button";
 import Stat from "./components/Stat";
 import Reveal from "./components/Reveal";
+import ServiceArt from "./components/ServiceArt";
 
 const tracks = [
   {
@@ -34,55 +36,94 @@ const services = [
   {
     n: "SOLUTION",
     title: "Process Transformation",
-    desc: "Transform and optimize your processes with the right tools and training for your business.",
-    image: "/services/process.webp",
-    alt: "Process transformation illustration",
+    desc: "We find where work gets stuck, then fix it with the right tools and training for your team.",
+    art: "process",
   },
   {
     n: "SOLUTION",
     title: "Websites",
-    desc: "Modern, responsive websites that convert visitors into customers. Built with the latest technologies for optimal performance and SEO.",
-    image: "/services/website.webp",
-    alt: "Professional websites illustration",
+    desc: "Fast websites that work on any screen, built to rank in search and turn visitors into customers.",
+    art: "website",
   },
   {
     n: "SOLUTION",
     title: "CRM & Contact Center",
-    desc: "Streamline your customer relationships with powerful contact center solutions and CRM software designed for growing businesses.",
-    image: "/services/saas.webp",
-    alt: "CRM and contact center illustration",
+    desc: "Keep every customer conversation in one place, with a CRM and contact center sized for your business.",
+    art: "crm",
   },
   {
     n: "SOLUTION",
     title: "AI Agents",
-    desc: "Automate front and back office operations with customized AI agents that work 24/7 for your business.",
-    image: "/services/agents.webp",
-    alt: "AI agents illustration",
+    desc: "Custom AI agents that handle front and back office tasks around the clock.",
+    art: "agents",
   },
 ];
 
 const steps = [
-  { n: "01", title: "Discover", desc: "Interviews with the people doing the work, a baseline on what it costs today, and a target you can measure." },
-  { n: "02", title: "Design", desc: "A blueprint — website, CRM, or AI agent — built around your workflow, not a generic template." },
-  { n: "03", title: "Validate", desc: "Prototype against your real data before anything ships." },
-  { n: "04", title: "Enable", desc: "A live system, documented, with your team trained to run it." },
+  { n: "01", title: "Discover", desc: "We talk to the people who do the work, see what it costs today, and agree on a result you can measure." },
+  { n: "02", title: "Design", desc: "We plan a website, CRM or AI agent around how your team really works, not around a template." },
+  { n: "03", title: "Validate", desc: "We test it on your real data before anything goes live." },
+  { n: "04", title: "Enable", desc: "We launch it, document it and train your team to run it on their own." },
 ];
 
 const outcomes = [
-  "Deploy a customer experience desktop in minutes.",
-  "20–40% productivity gains from a unified workflow tool and user interface.",
-  "Lower IT costs by 25% while converting new customers.",
+  "Launch a customer experience desktop in minutes.",
+  "20 to 40% productivity gains from one unified workflow tool.",
+  "Cut IT costs by 25% while winning new customers.",
 ];
+
+const stepEase = [0.22, 1, 0.36, 1];
+
+// One step of the timeline. Animations are staggered by index so the bar
+// reads as progress. Skipped entirely under reduced motion.
+function TimelineStep({ step, index }) {
+  const reduce = useReducedMotion();
+  const delay = reduce ? 0 : index * 0.3;
+  const trigger = { once: true, margin: "-10%" };
+
+  return (
+    <div className="relative h-full pb-10 pr-8 pt-8">
+      <motion.span
+        aria-hidden="true"
+        className="absolute left-0 top-0 h-px w-full origin-left bg-paper/25"
+        initial={reduce ? false : { scaleX: 0 }}
+        whileInView={{ scaleX: 1 }}
+        viewport={trigger}
+        transition={{ duration: 0.6, delay, ease: stepEase }}
+      />
+      <motion.span
+        aria-hidden="true"
+        className="absolute left-0 top-0 h-2.5 w-2.5 -translate-y-1/2 bg-accent-light"
+        initial={reduce ? false : { scale: 0, opacity: 0 }}
+        whileInView={{ scale: 1, opacity: 1 }}
+        viewport={trigger}
+        transition={{ duration: 0.35, delay, ease: stepEase }}
+      />
+      <motion.div
+        initial={reduce ? false : { opacity: 0, y: 8 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={trigger}
+        transition={{ duration: 0.5, delay: delay + 0.2, ease: stepEase }}
+      >
+        <div className="tabular text-2xs uppercase tracking-label text-accent-light">
+          Step {step.n}
+        </div>
+        <h4 className="mt-4 font-serif text-2xl text-paper">{step.title}</h4>
+        <p className="mt-3 text-base leading-[1.65] text-paper/70">{step.desc}</p>
+      </motion.div>
+    </div>
+  );
+}
 
 const stats = [
   { value: "$5M", label: "Savings reported by clients" },
-  { value: "30%", label: "Avg. productivity lift" },
-  { value: "4 wks", label: "Avg. time to production" },
+  { value: "30%", label: "Average productivity lift" },
+  { value: "4 wks", label: "Average time to launch" },
   { value: "3 days", label: "Typical training required" },
 ];
 
 const field =
-  "w-full border-0 border-b border-rule bg-transparent px-0 py-3 text-base text-ink placeholder:text-ink-muted/50 focus:border-accent focus:outline-none";
+  "w-full border-0 border-b border-rule bg-transparent px-0 py-3 text-base text-ink placeholder:text-ink-muted focus:border-accent focus:outline-none";
 const fieldLabel = "text-2xs uppercase tracking-label text-ink-muted";
 
 export default function EAACapitalLanding() {
@@ -113,9 +154,8 @@ export default function EAACapitalLanding() {
               </Display>
 
               <p className="mt-6 max-w-xl text-lg leading-[1.65] text-paper/70">
-                EAA Cap helps businesses confidently adopt tools that make work easier, not
-                harder. We guide the process, handle the details, and deliver solutions built
-                for real teams and real goals.
+                EAA Cap helps businesses adopt tools that make work easier, not harder. We guide the
+                process, handle the details and build around your team's real goals.
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -138,7 +178,7 @@ export default function EAACapitalLanding() {
                 <div className="grid gap-8 sm:grid-cols-2">
                   {tracks.map((track) => (
                     <div key={track.label}>
-                      <div className="text-2xs font-semibold uppercase tracking-label text-accent">
+                      <div className="text-2xs font-semibold uppercase tracking-label text-accent-light">
                         {track.label}
                       </div>
                       <ul className="mt-4">
@@ -181,27 +221,20 @@ export default function EAACapitalLanding() {
             <SectionHeader
               index="02"
               eyebrow="What we do"
-              title="What We Do"
-              intro="Comprehensive process improvement, change management, and technology solutions tailored for emerging businesses. We enable business transformation and deliver websites, contact center & CRM solutions, and AI agents that drive growth and cost savings."
+              title="Every solution starts with your workflow"
+              intro="We improve processes, manage change and build the technology that growing businesses need: websites, contact center and CRM systems, and AI agents that cut costs and help you grow."
             />
           </Reveal>
 
-          {/* Three-up card grid with a shorter image band and a smaller
-              title — sized so four cards read as a set at a glance rather
-              than as four separate features to study individually. */}
-          <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Four across on desktop (one row, minimal scrolling), 2x2 on tablet. */}
+          <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {services.map((s, i) => (
               <Reveal key={s.title} delay={i * 0.05}>
                 <article className="flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-paper-raised">
-                  <img
-                    src={s.image}
-                    alt={s.alt}
-                    width={800}
-                    height={450}
-                    loading="lazy"
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <div className="flex flex-1 flex-col p-6">
+                  <div className="aspect-[16/10] w-full border-b border-rule">
+                    <ServiceArt kind={s.art} />
+                  </div>
+                  <div className="flex flex-1 flex-col p-5">
                     <div className="tabular text-2xs uppercase tracking-label text-accent">
                       {s.n}
                     </div>
@@ -218,28 +251,29 @@ export default function EAACapitalLanding() {
       </Section>
 
       {/* Approach -------------------------------------------------------- */}
-      <Section bordered>
-        <Container>
+      <Section tone="ink" className="relative overflow-hidden">
+        <div aria-hidden="true" className="hero-glow pointer-events-none absolute inset-0" />
+        <Container className="relative z-10">
           <Reveal>
             <SectionHeader
+              inverted
               index="03"
               eyebrow="How we work"
-              title="A Practical, Outcome-First Approach"
-              intro="We map how your business actually runs, then build backward from the outcome you're after — not a generic playbook."
+              title="We start with the result you want"
+              intro="We learn how your business really runs, then work backward from the outcome you're after. No generic playbook."
             />
           </Reveal>
 
-          <div className="mt-14 grid gap-px overflow-hidden rounded-lg border-y border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+          {/* Timeline: one hairline runs across the row with a square node for
+              each step. On scroll, each segment draws left to right and its
+              node pops in as the line reaches it, step by step. */}
+          <ol className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((step, i) => (
-              <Reveal key={step.title} delay={i * 0.05} className="bg-paper">
-                <div className="h-full px-6 py-9">
-                  <div className="tabular font-serif text-2xl text-accent">{step.n}</div>
-                  <h4 className="mt-5 font-serif text-xl text-ink">{step.title}</h4>
-                  <p className="mt-2.5 text-base leading-[1.65] text-ink-muted">{step.desc}</p>
-                </div>
-              </Reveal>
+              <li key={step.title}>
+                <TimelineStep step={step} index={i} />
+              </li>
             ))}
-          </div>
+          </ol>
         </Container>
       </Section>
 
@@ -272,7 +306,7 @@ export default function EAACapitalLanding() {
                 most.”
               </blockquote>
               <figcaption className="mt-6 text-2xs uppercase tracking-label text-ink-muted">
-                — Alex, CEO of Blossoming Mind Therapies
+                Alex, CEO of Blossoming Mind Therapies
               </figcaption>
             </figure>
           </Reveal>
@@ -287,7 +321,7 @@ export default function EAACapitalLanding() {
               index="05"
               eyebrow="Contact"
               title="Let’s talk about your roadmap"
-              intro="Tell us a bit about your goals and we’ll reply within 1 business day."
+              intro="Tell us about your goals and we’ll reply within one business day."
             />
           </Reveal>
 
@@ -339,7 +373,7 @@ export default function EAACapitalLanding() {
                       id="message"
                       rows={4}
                       name="message"
-                      placeholder="Let us know how we can help you"
+                      placeholder="Tell us what you’re working on"
                       className={`${field} resize-none`}
                     />
                   </div>
@@ -347,7 +381,7 @@ export default function EAACapitalLanding() {
 
                 <button
                   type="submit"
-                  className="mt-9 inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-3.5 text-xs uppercase tracking-label text-white transition-colors hover:bg-accent-deep"
+                  className="mt-9 inline-flex items-center gap-2.5 rounded-lg bg-accent px-6 py-3.5 text-ui uppercase tracking-label text-white transition-colors hover:bg-accent-deep"
                 >
                   Send Inquiry
                 </button>
@@ -360,7 +394,7 @@ export default function EAACapitalLanding() {
                   <div className="pb-6">
                     <dt className="text-2xs uppercase tracking-label text-accent">Quick chat</dt>
                     <dd className="mt-3 text-base leading-[1.65] text-ink-muted">
-                      Prefer to talk? Book a 15‑minute intro call and get a fast read on fit.
+                      Prefer to talk? Book a short intro call and we’ll tell you quickly if we’re a fit.
                       <div className="mt-4">
                         <Button
                           to="https://calendly.com/edgar-eaacap/30min"

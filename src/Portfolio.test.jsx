@@ -14,9 +14,9 @@ const renderPage = () =>
 describe('Portfolio', () => {
   it('renders the page heading and intro', () => {
     renderPage();
-    expect(screen.getByText('Case Studies & Success Stories')).toBeInTheDocument();
+    expect(screen.getByText('Case Studies')).toBeInTheDocument();
     expect(
-      screen.getByText(/We partner with growing businesses to automate operations/i)
+      screen.getByText(/We help growing businesses automate operations/i)
     ).toBeInTheDocument();
   });
 

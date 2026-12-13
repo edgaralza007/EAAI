@@ -24,6 +24,7 @@ export default {
       accent: 'rgb(var(--accent) / <alpha-value>)',
       'accent-deep': 'rgb(var(--accent-deep) / <alpha-value>)',
       'accent-wash': 'rgb(var(--accent-wash) / <alpha-value>)',
+      'accent-light': 'rgb(var(--accent-light) / <alpha-value>)',
     },
 
     // Editorial radii. `rounded-lg` (8px) is the sitewide standard for every
@@ -60,8 +61,10 @@ export default {
       },
 
       fontSize: {
-        // Eyebrow / tracked label size.
-        '2xs': ['0.6875rem', { lineHeight: '1rem' }],
+        // Eyebrow / tracked label size (12px: the sitewide floor for text).
+        '2xs': ['0.75rem', { lineHeight: '1rem' }],
+        // Clickable tracked labels: nav links, buttons, text links (13px).
+        ui: ['0.8125rem', { lineHeight: '1.125rem' }],
       },
 
       letterSpacing: {

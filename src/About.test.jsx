@@ -31,9 +31,9 @@ describe('About', () => {
     expect(screen.getByText('What we optimize for')).toBeInTheDocument();
     expect(screen.getByText('How we work')).toBeInTheDocument();
     expect(
-      screen.getByText('Faster workflows and reduced manual effort')
+      screen.getByText('Faster workflows with less manual work')
     ).toBeInTheDocument();
-    expect(screen.getByText('Knowledge transfer built-in')).toBeInTheDocument();
+    expect(screen.getByText('Training built into every project')).toBeInTheDocument();
   });
 
   it('renders both team members with their photos', () => {

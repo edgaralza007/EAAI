@@ -25,7 +25,7 @@ describe('EAACapitalLanding', () => {
     it('renders the hero description', () => {
       renderPage();
       expect(
-        screen.getByText(/EAA Cap helps businesses confidently adopt tools/i)
+        screen.getByText(/EAA Cap helps businesses adopt tools/i)
       ).toBeInTheDocument();
     });
 
@@ -47,7 +47,7 @@ describe('EAACapitalLanding', () => {
   describe('Services', () => {
     it('renders the services heading', () => {
       renderPage();
-      expect(screen.getByText('What We Do')).toBeInTheDocument();
+      expect(screen.getByText('Every solution starts with your workflow')).toBeInTheDocument();
     });
 
     // Scoped to the section: "AI Agents" is also an item in the hero's
@@ -64,31 +64,27 @@ describe('EAACapitalLanding', () => {
     it('renders service descriptions', () => {
       renderPage();
       expect(
-        screen.getByText(/Modern, responsive websites that convert visitors into customers/i)
+        screen.getByText(/Fast websites that work on any screen/i)
       ).toBeInTheDocument();
       expect(
-        screen.getByText(/Automate front and back office operations/i)
+        screen.getByText(/Custom AI agents that handle front and back office tasks/i)
       ).toBeInTheDocument();
     });
 
-    it('gives every service image alt text and explicit dimensions', () => {
+    it('gives every service card one decorative illustration hidden from screen readers', () => {
       const { container } = renderPage();
-      const images = container.querySelectorAll('#services img');
-      expect(images.length).toBe(4);
-      images.forEach((img) => {
-        expect(img).toHaveAttribute('alt', expect.stringMatching(/\S/));
-        expect(img).toHaveAttribute('width');
-        expect(img).toHaveAttribute('height');
-      });
+      const art = container.querySelectorAll('#services article svg');
+      expect(art.length).toBe(4);
+      art.forEach((svg) => expect(svg).toHaveAttribute('aria-hidden', 'true'));
     });
   });
 
   describe('Approach', () => {
     it('renders the approach section that was previously commented out', () => {
       renderPage();
-      expect(screen.getByText('A Practical, Outcome-First Approach')).toBeInTheDocument();
+      expect(screen.getByText('We start with the result you want')).toBeInTheDocument();
       expect(
-        screen.getByText(/We map how your business actually runs/i)
+        screen.getByText(/We learn how your business really runs/i)
       ).toBeInTheDocument();
       for (const step of ['Discover', 'Design', 'Validate', 'Enable']) {
         expect(screen.getByText(step)).toBeInTheDocument();
@@ -110,8 +106,8 @@ describe('EAACapitalLanding', () => {
       expect(screen.getByText('3 days')).toBeInTheDocument();
 
       expect(screen.getByText('Savings reported by clients')).toBeInTheDocument();
-      expect(screen.getByText('Avg. productivity lift')).toBeInTheDocument();
-      expect(screen.getByText('Avg. time to production')).toBeInTheDocument();
+      expect(screen.getByText('Average productivity lift')).toBeInTheDocument();
+      expect(screen.getByText('Average time to launch')).toBeInTheDocument();
       expect(screen.getByText('Typical training required')).toBeInTheDocument();
     });
 
@@ -126,10 +122,10 @@ describe('EAACapitalLanding', () => {
     it('displays the efficiency outcomes', () => {
       renderPage();
       expect(
-        screen.getByText(/Deploy a customer experience desktop in minutes/i)
+        screen.getByText(/Launch a customer experience desktop in minutes/i)
       ).toBeInTheDocument();
-      expect(screen.getByText(/20–40% productivity gains/i)).toBeInTheDocument();
-      expect(screen.getByText(/Lower IT costs by 25%/i)).toBeInTheDocument();
+      expect(screen.getByText(/20 to 40% productivity gains/i)).toBeInTheDocument();
+      expect(screen.getByText(/Cut IT costs by 25%/i)).toBeInTheDocument();
     });
   });
 
@@ -144,7 +140,7 @@ describe('EAACapitalLanding', () => {
       expect(screen.getByPlaceholderText('Enter your name')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('sample@company.com')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('Your company')).toBeInTheDocument();
-      expect(screen.getByPlaceholderText('Let us know how we can help you')).toBeInTheDocument();
+      expect(screen.getByPlaceholderText('Tell us what you’re working on')).toBeInTheDocument();
     });
 
     // Formspree keys off these exact names — renaming one silently breaks

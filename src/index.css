@@ -24,6 +24,7 @@
     --accent: 79 70 229; /* #4F46E5 — sampled from logo.png. 6.05:1 on paper, 6.32:1 under white */
     --accent-deep: 67 56 202; /* #4338CA hover/active only */
     --accent-wash: 238 238 253; /* #EEEEFD tint for quiet accent surfaces */
+    --accent-light: 168 164 255; /* #A8A4FF accent text on ink — 8.02:1 on ink, 7.09:1 on the hero panel (accent itself is 2.85:1) */
 
     --header-h: 4.5rem;
   }

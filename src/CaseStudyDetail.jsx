@@ -40,7 +40,7 @@ export default function CaseStudyDetail() {
         <Container width="narrow">
           <Link
             to="/portfolio"
-            className="inline-flex items-center gap-2 text-2xs uppercase tracking-label text-ink-muted transition-colors hover:text-accent"
+            className="inline-flex items-center gap-2 text-ui uppercase tracking-label text-ink-muted transition-colors hover:text-accent"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to Portfolio
@@ -137,7 +137,7 @@ export default function CaseStudyDetail() {
                   “{caseStudy.testimonial.quote}”
                 </blockquote>
                 <figcaption className="mt-5 text-2xs uppercase tracking-label text-ink-muted">
-                  — {caseStudy.testimonial.author}, {caseStudy.client}
+                  {caseStudy.testimonial.author}, {caseStudy.client}
                 </figcaption>
               </figure>
             </Block>
@@ -165,7 +165,7 @@ export default function CaseStudyDetail() {
               Want similar results for your business?
             </Display>
             <p className="mt-5 text-lg leading-[1.65] text-ink-muted">
-              Let's discuss how we can help you achieve your goals with AI and automation.
+              Tell us your goals and we'll show you where AI and automation can help.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button to="/#contact" variant="primary" arrow>

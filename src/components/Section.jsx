@@ -9,6 +9,7 @@ const tones = {
 const spacing = {
   default: 'py-[58px] md:py-[82px]',
   tight: 'py-14 md:py-20',
+  compact: 'py-5',
   flush: 'py-0',
 }
 

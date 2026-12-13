@@ -12,17 +12,17 @@ const principles = [
   {
     heading: "What we optimize for",
     items: [
-      "Faster workflows and reduced manual effort",
-      "Better customer experience and conversion",
-      "Clear ownership, documentation, and training",
+      "Faster workflows with less manual work",
+      "A better customer experience and more conversions",
+      "Clear ownership, documentation and training",
     ],
   },
   {
     heading: "How we work",
     items: [
       "Short cycles with real deliverables",
-      "Simple, maintainable tech choices",
-      "Knowledge transfer built-in",
+      "Simple technology that is easy to maintain",
+      "Training built into every project",
     ],
   },
 ];
@@ -113,9 +113,7 @@ export default function About() {
             </Display>
 
             <p className="mt-6 max-w-xl text-lg leading-[1.65] text-paper/70">
-              We help founders and operators design, deploy, and improve AI-powered systems
-              without the hype. From strategy and architecture to implementation and
-              enablement, we build solutions that fit your business.
+              We help founders and operators design, launch and improve AI systems, without the hype. From strategy to training, we build solutions that fit your business.
             </p>
 
             <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -176,7 +174,7 @@ export default function About() {
               index="03"
               eyebrow="Team"
               title="Leadership Team"
-              intro="Two process-oriented experts that know how to bring visions to life."
+              intro="Two operators who know how to turn ideas into working results."
             />
           </Reveal>
 
@@ -187,11 +185,11 @@ export default function About() {
                 title="Founder & CEO"
                 photoTestId="photo-edgar"
                 photoSrc="/team/edgar.webp"
-                bio="Edgar is an entrepreneur and product management leader who founded his first company, Lucky Backpack, at 21 and has held senior roles at Amazon Web Services, Amazon Operations, and Accenture.
+                bio="Edgar is an entrepreneur and product leader. He founded his first company, Lucky Backpack, at 21 and has held senior roles at Amazon Web Services, Amazon Operations and Accenture.
 
-              At Amazon, Edgar led key innovations across AWS customer experience products, notably launching Amazon Connect’s agent applications and scaling them from inception to millions of daily users.
+              At Amazon, he led innovations across AWS customer experience products, including the launch of Amazon Connect’s agent applications, which grew from an idea to millions of daily users.
 
-              Edgar created EAA Cap to enable organizations of any background to adopt practical AI solutions that improve customer experiences and operational efficiency."
+              He founded EAA Cap to help organizations of any size adopt practical AI that improves customer experience and efficiency."
               />
             </Reveal>
 
@@ -203,9 +201,9 @@ export default function About() {
                 photoSrc="/team/clarem.webp"
                 bio="Clarem is a creative project manager with over 10 years of experience helping brands bring ideas to life.
 
-She has worked across food, fashion, tech, and lifestyle, guiding campaigns from the first brief through final launch.
+She has worked across food, fashion, tech and lifestyle, guiding campaigns from first brief to final launch.
 
-Her strength lies in connecting strategy with execution, keeping teams aligned, timelines on track, and brands looking their best."
+She connects strategy with execution, keeping teams aligned, timelines on track and brands looking their best."
                 href="https://claremglez.com"
                 ctaLabel="Visit Site"
               />
@@ -223,7 +221,7 @@ Her strength lies in connecting strategy with execution, keeping teams aligned, 
                 Want to see if we’re a fit?
               </Display>
               <p className="mt-5 text-lg leading-[1.65] text-ink-muted">
-                Share your goals and we’ll recommend the fastest path to measurable ROI.
+                Share your goals and we’ll show you the fastest route to a measurable return.
               </p>
               <div className="mt-8">
                 <Button to="/#contact" variant="primary" arrow>

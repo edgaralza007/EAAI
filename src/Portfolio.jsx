@@ -51,7 +51,7 @@ function CaseStudyCard({ caseStudy }) {
         <p className="mt-3 line-clamp-3 flex-1 text-base leading-[1.65] text-ink-muted">
           {caseStudy.excerpt}
         </p>
-        <div className="mt-6 text-2xs uppercase tracking-label text-accent">
+        <div className="mt-6 text-ui uppercase tracking-label text-accent">
           See how we did it →
         </div>
       </div>
@@ -62,7 +62,7 @@ function CaseStudyCard({ caseStudy }) {
 export default function Portfolio() {
   return (
     <PageLayout>
-      <Section space="tight" className="pt-14 md:pt-20">
+      <Section space="compact" className="pt-14 md:pt-20">
         <Container>
           <Reveal>
             <SectionHeader
@@ -70,14 +70,14 @@ export default function Portfolio() {
               size="xl"
               index="01"
               eyebrow="Client Results"
-              title="Case Studies & Success Stories"
-              intro="We partner with growing businesses to automate operations, deploy AI, and unlock scale — without proportional overhead."
+              title="Case Studies"
+              intro="We help growing businesses automate operations, deploy AI and scale without adding overhead."
             />
           </Reveal>
         </Container>
       </Section>
 
-      <Section space="tight">
+      <Section space="compact">
         <Container>
           <div className="grid gap-6 md:grid-cols-2">
             {caseStudies.map((cs, i) => (
@@ -97,7 +97,7 @@ export default function Portfolio() {
                 Ready to write your success story?
               </Display>
               <p className="mt-5 text-lg leading-[1.65] text-ink-muted">
-                Let's discuss how we can help you achieve similar results.
+                Tell us what you're aiming for and we'll show you what's possible.
               </p>
               <div className="mt-8">
                 <Button to="/#contact" variant="primary" arrow>

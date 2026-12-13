@@ -21,18 +21,23 @@ export default function SectionHeader({
   intro,
   size = 'lg',
   as = 'h2',
+  inverted = false,
   className = '',
 }) {
   return (
     <div className={`max-w-2xl ${className}`}>
-      {eyebrow && <Eyebrow index={index}>{eyebrow}</Eyebrow>}
+      {eyebrow && <Eyebrow index={index} inverted={inverted}>{eyebrow}</Eyebrow>}
 
       <Display as={as} size={size} className={eyebrow ? 'mt-6' : undefined}>
         {title}
       </Display>
 
       {intro && (
-        <p className="mt-6 text-lg leading-[1.65] text-ink-muted">{intro}</p>
+        <p
+          className={`mt-6 text-lg leading-[1.65] ${inverted ? 'text-paper/70' : 'text-ink-muted'}`}
+        >
+          {intro}
+        </p>
       )}
     </div>
   )

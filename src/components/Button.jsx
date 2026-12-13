@@ -3,14 +3,14 @@ import { ArrowRight } from 'lucide-react'
 import { useSmartNav, isExternal } from './nav'
 
 const base =
-  'group inline-flex items-center justify-center gap-2.5 rounded-lg text-xs uppercase tracking-label transition-colors duration-200 disabled:opacity-50'
+  'group inline-flex items-center justify-center gap-2.5 rounded-lg text-ui uppercase tracking-label transition-colors duration-200 disabled:opacity-50'
 
 const variants = {
   primary: `${base} bg-accent px-6 py-3.5 text-white hover:bg-accent-deep`,
   secondary: `${base} border border-ink px-6 py-3.5 text-ink hover:bg-ink hover:text-paper`,
   inverted: `${base} border border-paper px-6 py-3.5 text-paper hover:bg-paper hover:text-ink`,
   quiet: `${base} border border-rule px-6 py-3.5 text-ink hover:border-ink`,
-  link: 'group inline-flex items-center gap-2 text-xs uppercase tracking-label text-accent transition-colors hover:text-accent-deep',
+  link: 'group inline-flex items-center gap-2 text-ui uppercase tracking-label text-accent transition-colors hover:text-accent-deep',
 }
 
 /**
