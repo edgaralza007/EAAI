@@ -397,7 +397,7 @@ export default function EAACapitalLanding() {
                       Prefer to talk? Book a short intro call and we’ll tell you quickly if we’re a fit.
                       <div className="mt-4">
                         <Button
-                          to="https://calendly.com/edgar-eaacap/30min"
+                          to="https://cal.com/edgaralza/15-minute-discovery-chat"
                           variant="link"
                           arrow
                         >
@@ -408,10 +408,9 @@ export default function EAACapitalLanding() {
                   </div>
 
                   <div className="border-t border-rule py-6">
-                    <dt className="text-2xs uppercase tracking-label text-accent">Email</dt>
+                    <dt className="text-2xs uppercase tracking-label text-accent">Phone</dt>
                     <dd className="mt-3 space-y-1.5 text-base text-ink-muted">
-                      <div>Edgar Alza: edgar@eaacap.com</div>
-                      <div>Clarem Gonzalez: clarem@eaacap.com</div>
+                      <div>+1 (754) 291 - 5170</div>
                     </dd>
                   </div>
 

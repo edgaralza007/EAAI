@@ -46,7 +46,7 @@ Primitives, used by every page — do not re-declare local copies:
 | Component | Purpose |
 |---|---|
 | `PageLayout` | Header + `<main>` + Footer. Every page's outermost element. |
-| `Section` | `tone` (paper/raised/ink), `space`, `bordered`. Sections separate with a hairline, never alternating backgrounds. |
+| `Section` | `tone` (paper/raised/ink), `space` (default/tight/compact/flush), `bordered`. Light sections separate with a hairline. `tone="ink"` is reserved for feature moments (hero, How We Work); use it sparingly, with `.hero-glow`, and never in a repeating light/dark rhythm. |
 | `Container` | `width` (default 1200px / narrow / reading / wide). |
 | `SectionHeader` | Eyebrow + heading + intro, stacked flush left in one narrow column. **Use this for every section heading.** |
 | `Eyebrow` | `01 ──── LABEL`. The recurring section marker. `inverted` swaps its muted text/rule for paper-on-dark — use on a `tone="ink"` section. |

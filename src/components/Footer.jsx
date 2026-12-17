@@ -81,12 +81,10 @@ export default function Footer() {
           <div className="md:col-span-4">
             <div className="text-2xs uppercase tracking-label text-ink-muted">Contact</div>
             <ul className="mt-5 space-y-3 text-sm">
-              <li>
-                <FooterLink to="mailto:edgar@eaacap.com">edgar@eaacap.com</FooterLink>
+              <li className="text-ink-muted">
+                +1 (754) 291 - 5170
               </li>
-              <li>
-                <FooterLink to="mailto:clarem@eaacap.com">clarem@eaacap.com</FooterLink>
-              </li>
+              
               <li className="text-ink-muted">Fort Lauderdale, FL</li>
             </ul>
           </div>
