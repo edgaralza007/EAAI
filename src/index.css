@@ -83,6 +83,28 @@
   .hero-glow {
     background: radial-gradient(120% 90% at 82% 15%, rgb(var(--accent) / 0.35), transparent 62%);
   }
+
+  /* Results cards: hovering raises the accent layer from the bottom edge.
+     Limited to real hover devices so a tap can't leave a card stuck in its
+     highlighted state. */
+  .outcome-fill {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path 450ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .outcome-lead,
+  .outcome-rest {
+    transition: color 250ms ease, border-color 250ms ease;
+  }
+  @media (hover: hover) {
+    .outcome-card:hover .outcome-fill {
+      clip-path: inset(0);
+    }
+    .outcome-card:hover .outcome-lead,
+    .outcome-card:hover .outcome-rest {
+      color: #fff;
+      border-color: rgb(255 255 255 / 0.35);
+    }
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

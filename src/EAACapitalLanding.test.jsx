@@ -18,14 +18,14 @@ describe('EAACapitalLanding', () => {
   describe('Hero', () => {
     it('renders the main heading', () => {
       renderPage();
-      expect(screen.getByText('The right technology,')).toBeInTheDocument();
-      expect(screen.getByText('made simple.')).toBeInTheDocument();
+      expect(screen.getByText('Reimagine how you work,')).toBeInTheDocument();
+      expect(screen.getByText('and grow your business.')).toBeInTheDocument();
     });
 
     it('renders the hero description', () => {
       renderPage();
       expect(
-        screen.getByText(/EAA Cap helps businesses adopt tools/i)
+        screen.getByText(/Today's technology can answer your calls/i)
       ).toBeInTheDocument();
     });
 
@@ -57,7 +57,7 @@ describe('EAACapitalLanding', () => {
       const services = within(container.querySelector('#services'));
       expect(services.getByText('Process Transformation')).toBeInTheDocument();
       expect(services.getByText('Websites')).toBeInTheDocument();
-      expect(services.getByText('CRM & Contact Center')).toBeInTheDocument();
+      expect(services.getByText('Contact Center Software')).toBeInTheDocument();
       expect(services.getByText('AI Agents')).toBeInTheDocument();
     });
 
@@ -103,7 +103,7 @@ describe('EAACapitalLanding', () => {
       expect(screen.getByText('$5M')).toBeInTheDocument();
       expect(screen.getByText('30%')).toBeInTheDocument();
       expect(screen.getByText('4 wks')).toBeInTheDocument();
-      expect(screen.getByText('3 days')).toBeInTheDocument();
+      expect(screen.getByText('2 days')).toBeInTheDocument();
 
       expect(screen.getByText('Savings reported by clients')).toBeInTheDocument();
       expect(screen.getByText('Average productivity lift')).toBeInTheDocument();
@@ -117,15 +117,20 @@ describe('EAACapitalLanding', () => {
       expect(
         screen.getByText(/Alex, CEO of Blossoming Mind Therapies/i)
       ).toBeInTheDocument();
+      expect(screen.getByAltText('Blossoming Mind Therapies logo')).toBeInTheDocument();
+      expect(screen.getByText('Read the case study')).toHaveAttribute(
+        'href',
+        '/portfolio/blossoming-mind-therapies'
+      );
     });
 
-    it('displays the efficiency outcomes', () => {
+    it('displays the outcomes', () => {
       renderPage();
       expect(
-        screen.getByText(/Launch a customer experience desktop in minutes/i)
+        screen.getByText(/Win more of the customers who call/i)
       ).toBeInTheDocument();
-      expect(screen.getByText(/20 to 40% productivity gains/i)).toBeInTheDocument();
-      expect(screen.getByText(/Cut IT costs by 25%/i)).toBeInTheDocument();
+      expect(screen.getByText(/Keep customers coming back/i)).toBeInTheDocument();
+      expect(screen.getByText(/Cut your costs by 25%/i)).toBeInTheDocument();
     });
   });
 
@@ -173,15 +178,14 @@ describe('EAACapitalLanding', () => {
       renderPage();
       expect(screen.getByText(/Quick chat/i)).toBeInTheDocument();
       expect(screen.getByText(/Offices/i)).toBeInTheDocument();
-      expect(screen.getAllByText(/edgar@eaacap.com/i).length).toBeGreaterThan(0);
-      expect(screen.getAllByText(/clarem@eaacap.com/i).length).toBeGreaterThan(0);
+      expect(screen.getAllByText('+1 (754) 291 - 5170').length).toBeGreaterThan(0);
       expect(screen.getAllByText('Fort Lauderdale, FL').length).toBeGreaterThan(0);
     });
 
-    it('links to Calendly in a new tab', () => {
+    it('links to the booking page in a new tab', () => {
       renderPage();
       const link = screen.getByText('Schedule time').closest('a');
-      expect(link).toHaveAttribute('href', 'https://calendly.com/edgar-eaacap/30min');
+      expect(link).toHaveAttribute('href', 'https://cal.com/edgaralza/15-minute-discovery-chat');
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'));
     });

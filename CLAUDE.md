@@ -118,6 +118,6 @@ Header/footer chrome repeats nav labels, the company name, emails and the office
 ## External integrations
 
 - **Formspree** — `https://formspree.io/f/xqadveqj`. Field names `FullName`, `email`, `company`, `message` are load-bearing; renaming one silently breaks inbound leads. Covered by a test.
-- **Calendly** — `https://calendly.com/edgar-eaacap/30min`
+- **Cal.com** (booking) — `https://cal.com/edgaralza/15-minute-discovery-chat`. Covered by a test.
 - **Amazon Connect** chat widget — **disabled**. The script block is commented out in `index.html`; uncomment to restore. Its colors are already set to the current accent.
 - **Netlify** — SPA routing via `public/_redirects`.

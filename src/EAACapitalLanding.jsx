@@ -15,61 +15,62 @@ const tracks = [
   {
     label: "Consulting",
     items: [
+      "Process Transformation",
       "Product & AI Strategy",
       "Project Management",
       "Creative Execution",
-      "Process Optimization",
     ],
   },
   {
     label: "Implementation",
     items: [
-      "Public Websites",
-      "Contact Center & CRM",
-      "Bespoke Applications",
       "AI Agents",
+      "Contact Center Software",
+      "Bespoke Applications",
+      "Public Websites",
     ],
   },
 ];
 
 const services = [
   {
-    n: "SOLUTION",
+    n: "CONSULTING",
     title: "Process Transformation",
     desc: "We find where work gets stuck, then fix it with the right tools and training for your team.",
     art: "process",
   },
-  {
-    n: "SOLUTION",
-    title: "Websites",
-    desc: "Fast websites that work on any screen, built to rank in search and turn visitors into customers.",
-    art: "website",
-  },
-  {
-    n: "SOLUTION",
-    title: "CRM & Contact Center",
-    desc: "Keep every customer conversation in one place, with a CRM and contact center sized for your business.",
-    art: "crm",
-  },
-  {
+    {
     n: "SOLUTION",
     title: "AI Agents",
     desc: "Custom AI agents that handle front and back office tasks around the clock.",
     art: "agents",
   },
+  {
+    n: "SOLUTION",
+    title: "Contact Center Software",
+    desc: "Keep every customer conversation in one place, with a contact center system sized for your business.",
+    art: "crm",
+  },
+    {
+    n: "SOLUTION",
+    title: "Websites",
+    desc: "Fast websites that work on any screen, built to rank in search and turn visitors into customers.",
+    art: "website",
+  },
 ];
 
 const steps = [
-  { n: "01", title: "Discover", desc: "We talk to the people who do the work, see what it costs today, and agree on a result you can measure." },
-  { n: "02", title: "Design", desc: "We plan a website, CRM or AI agent around how your team really works, not around a template." },
+  { n: "01", title: "Discover", desc: "We learn how your company works, agree on results that matter to you, and lay out a plan that delivers results in days or weeks." },
+  { n: "02", title: "Design", desc: "We plan AI agents uniquely around your business and the challenges you face." },
   { n: "03", title: "Validate", desc: "We test it on your real data before anything goes live." },
-  { n: "04", title: "Enable", desc: "We launch it, document it and train your team to run it on their own." },
+  { n: "04", title: "Enable", desc: "We launch it, document it and train your team to run it on their own. We also offer ongoing maintenance and improvements." },
 ];
 
+// Each outcome is one sentence split in two: the promise, then how it happens.
 const outcomes = [
-  "Launch a customer experience desktop in minutes.",
-  "20 to 40% productivity gains from one unified workflow tool.",
-  "Cut IT costs by 25% while winning new customers.",
+  { lead: "Win more of the customers who call", rest: "and spend less time on the paperwork that follows." },
+  { lead: "Keep customers coming back", rest: "because someone always answers and follows through." },
+  { lead: "Cut your costs by 25%", rest: "by taking the busywork off your team's plate." },
 ];
 
 const stepEase = [0.22, 1, 0.36, 1];
@@ -119,7 +120,7 @@ const stats = [
   { value: "$5M", label: "Savings reported by clients" },
   { value: "30%", label: "Average productivity lift" },
   { value: "4 wks", label: "Average time to launch" },
-  { value: "3 days", label: "Typical training required" },
+  { value: "2 days", label: "Typical training required" },
 ];
 
 const field =
@@ -149,13 +150,12 @@ export default function EAACapitalLanding() {
               </Eyebrow>
 
               <Display as="h1" size="xl" className="mt-6 max-w-xl">
-                <span className="block">The right technology,</span>
-                <span className="block italic">made simple.</span>
+                <span className="block">Reimagine how you work,</span>
+                <span className="block italic">and grow your business.</span>
               </Display>
 
               <p className="mt-6 max-w-xl text-lg leading-[1.65] text-paper/70">
-                EAA Cap helps businesses adopt tools that make work easier, not harder. We guide the
-                process, handle the details and build around your team's real goals.
+                Today's technology can answer your calls, chase your follow-ups and clear your paperwork. At EAA Cap, we get to know your team, handle the details and build around your goals.
               </p>
 
               <div className="mt-9 flex flex-col gap-3 sm:flex-row">
@@ -222,7 +222,7 @@ export default function EAACapitalLanding() {
               index="02"
               eyebrow="What we do"
               title="Every solution starts with your workflow"
-              intro="We improve processes, manage change and build the technology that growing businesses need: websites, contact center and CRM systems, and AI agents that cut costs and help you grow."
+              intro="We improve processes, manage change and build the technology that growing businesses need: AI agents, websites, and contact center software that help you grow and cut costs."
             />
           </Reveal>
 
@@ -260,7 +260,7 @@ export default function EAACapitalLanding() {
               index="03"
               eyebrow="How we work"
               title="We start with the result you want"
-              intro="We learn how your business really runs, then work backward from the outcome you're after. No generic playbook."
+              intro="We learn how your business really runs, then work backward from the outcome you're after."
             />
           </Reveal>
 
@@ -284,30 +284,61 @@ export default function EAACapitalLanding() {
             <SectionHeader index="04" eyebrow="Results" title="Results that matter" />
           </Reveal>
 
-          {/* Stacked directly under the heading on the same left edge. */}
-          <Reveal>
-            <ul className="mt-12 max-w-3xl">
-              {outcomes.map((o) => (
-                <li key={o} className="flex gap-5 border-b border-rule py-5 first:border-t">
-                  <span aria-hidden="true" className="mt-2.5 h-1.5 w-1.5 shrink-0 bg-accent" />
-                  <span className="text-lg leading-[1.6] text-ink">{o}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
+          {/* Outcomes run as one even row, then the testimonial closes the
+              section as a single full-width card. Both share the container's
+              edges, so neither leaves a hole beside the other. */}
+          <ul className="mt-12 grid gap-5 md:grid-cols-3">
+            {outcomes.map((o, i) => (
+              <li key={o.lead}>
+                <Reveal delay={i * 0.05} className="h-full">
+                  {/* On hover the accent color rises from the bottom edge. */}
+                  <div className="outcome-card relative flex h-full flex-col overflow-hidden rounded-lg border border-rule bg-paper-raised p-7">
+                    <span aria-hidden="true" className="outcome-fill absolute inset-0 bg-accent" />
+                    <p className="relative flex flex-col">
+                      {/* Two lines reserved, so the rules align across cards. */}
+                      <span className="outcome-lead font-serif text-3xl leading-[1.15] text-ink md:min-h-[2.3em]">
+                        {o.lead}
+                      </span>{" "}
+                      <span className="outcome-rest mt-6 border-t border-rule pt-6 text-base leading-[1.6] text-ink-muted">
+                        {o.rest}
+                      </span>
+                    </p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ul>
 
           <Reveal>
-            <figure className="mt-16 max-w-3xl border-l-2 border-accent pl-8">
-              <blockquote className="font-serif text-2xl italic leading-[1.4] text-ink sm:text-[1.75rem]">
-                “EAA Cap helped us grow our ABA practice from 20 to 150 annual patients. While I
-                focus on hiring and training therapists, developing new programs, and building
-                relationships, EAA Cap provides the tools we need to attract new patients and
-                automate time-consuming tasks—giving me and my team more time to do what we love
-                most.”
-              </blockquote>
-              <figcaption className="mt-6 text-2xs uppercase tracking-label text-ink-muted">
-                Alex, CEO of Blossoming Mind Therapies
-              </figcaption>
+            <figure className="mt-5 grid overflow-hidden rounded-lg border border-rule bg-paper-raised md:grid-cols-12">
+              {/* The panel matches the logo file's own cream ground. */}
+              <div className="flex items-center justify-center border-b border-rule bg-[#FCF3E0] p-6 md:col-span-4 md:border-b-0 md:border-r">
+                <img
+                  src="/logos/blossom.webp"
+                  alt="Blossoming Mind Therapies logo"
+                  width="1200"
+                  height="956"
+                  loading="lazy"
+                  className="h-auto w-full max-w-[13rem] md:max-w-[18rem]"
+                />
+              </div>
+              <div className="flex flex-col justify-center p-7 sm:p-10 md:col-span-8 lg:p-12">
+                <blockquote className="font-serif text-2xl italic leading-[1.4] text-ink lg:text-[1.75rem]">
+                  “EAA Cap helped us grow our ABA practice from 20 to 150 annual patients. While I
+                  focus on hiring and training therapists, developing new programs, and building
+                  relationships, EAA Cap provides the tools we need to attract new patients and
+                  automate time-consuming tasks—giving me and my team more time to do what we love
+                  most.”
+                </blockquote>
+                <figcaption className="mt-6 text-2xs uppercase tracking-label text-ink-muted">
+                  Alex, CEO of Blossoming Mind Therapies
+                </figcaption>
+                <div className="mt-6">
+                  <Button to="/portfolio/blossoming-mind-therapies" variant="link" arrow>
+                    Read the case study
+                  </Button>
+                </div>
+              </div>
             </figure>
           </Reveal>
         </Container>
