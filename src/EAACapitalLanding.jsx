@@ -70,7 +70,7 @@ const steps = [
 const outcomes = [
   { lead: "Win more of the customers who call", rest: "and spend less time on the paperwork that follows." },
   { lead: "Keep customers coming back", rest: "because someone always answers and follows through." },
-  { lead: "Cut your costs by 25%", rest: "by taking the busywork off your team's plate." },
+  { lead: "Cut your costs", rest: "by taking the busywork off your team's plate." },
 ];
 
 const stepEase = [0.22, 1, 0.36, 1];
